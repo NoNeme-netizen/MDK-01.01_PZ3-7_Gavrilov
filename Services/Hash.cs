@@ -6,20 +6,16 @@ namespace PZ3.Services
 {
     public class Hash
     {
-        public static string HashPassword(string password)
+        // Порядок как в ПЗ5: сначала пароль, потом соль
+        public static string HashPassword(string password, string salt)
         {
-            using (SHA256 sha256 = SHA256.Create())
+            using (SHA256 sha = SHA256.Create())
             {
-                byte[] bytes = Encoding.UTF8.GetBytes(password);
-                byte[] hash = sha256.ComputeHash(bytes);
+                byte[] data = Encoding.UTF8.GetBytes(salt + password);
+                byte[] result = sha.ComputeHash(data);
 
-                return BitConverter.ToString(hash).Replace("-", String.Empty);
+                return BitConverter.ToString(result).Replace("-", "").ToUpper();
             }
-        }
-
-        public static string HashPassword(string salt, string password)
-        {
-            return HashPassword(salt + password);
         }
     }
 }

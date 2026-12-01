@@ -8,20 +8,32 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AuthoPage">
 
-    <StackPanel Width="300" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel Width="320" HorizontalAlignment="Center" VerticalAlignment="Center">
         <TextBlock Text="Авторизация"
                    Style="{StaticResource TitleTextBlock}"
-                   Margin="0,0,0,20"/>
+                   Margin="0,0,0,15"/>
 
+        <!-- Логин -->
         <TextBlock Text="Логин:" Style="{StaticResource AuthTextBlock}"/>
         <TextBox x:Name="txtLogin" Style="{StaticResource AuthTextBox}"/>
 
+        <!-- Пароль + показ пароля -->
         <TextBlock Text="Пароль:" Style="{StaticResource AuthTextBlock}"/>
         <PasswordBox x:Name="txtPassword"
                      FontSize="14" Height="35" Width="250" Margin="0,5"
                      VerticalContentAlignment="Center" Padding="8,4"/>
+        <TextBox x:Name="txtPasswordVisible"
+                 Style="{StaticResource AuthTextBox}"
+                 Visibility="Collapsed"/>
 
-        <!-- Капча: появляется после неудачной попытки входа -->
+        <CheckBox x:Name="chkShowPassword"
+                  Content="Показать пароль"
+                  Margin="0,5,0,0"
+                  HorizontalAlignment="Center"
+                  Checked="chkShowPassword_Checked"
+                  Unchecked="chkShowPassword_Unchecked"/>
+
+        <!-- Капча -->
         <TextBlock x:Name="tblCaptcha"
                    Visibility="Collapsed"
                    FontSize="22" FontWeight="Bold"
@@ -30,11 +42,32 @@
         <TextBox x:Name="txtCaptcha"
                  Style="{StaticResource AuthTextBox}"
                  Visibility="Collapsed"/>
+        <Button x:Name="btnRefreshCaptcha"
+                Content="Обновить CAPTCHA"
+                Width="190" Height="35"
+                HorizontalAlignment="Center"
+                Visibility="Collapsed"
+                Click="btnRefreshCaptcha_Click"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+        <!-- Счётчик попыток и сообщение о блокировке -->
+        <TextBlock x:Name="lblAttempts"
+                   Visibility="Collapsed"
+                   Foreground="#FFC62828"
+                   HorizontalAlignment="Center"
+                   Margin="0,8,0,0"/>
+        <TextBlock x:Name="lblLockout"
+                   Visibility="Collapsed"
+                   Foreground="#FFC62828"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   HorizontalAlignment="Center"
+                   Margin="0,8,0,0"/>
+
+        <!-- Кнопки -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
             <Button x:Name="btnEnterGuests"
                     Content="Войти как гость"
-                    Width="180" Height="45"
+                    Width="170" Height="45"
                     Click="btnEnterGuests_Click"/>
             <Button x:Name="btnLogin"
                     Content="Войти"

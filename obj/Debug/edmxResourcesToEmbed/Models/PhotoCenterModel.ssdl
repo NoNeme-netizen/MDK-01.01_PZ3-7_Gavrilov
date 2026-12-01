@@ -48,6 +48,16 @@
     <Property Name="GenderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
   </EntityType>
+  <EntityType Name="LoginHistory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserLogin" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="AttemptTime" Type="datetime" Nullable="false" />
+    <Property Name="IsSuccess" Type="bit" Nullable="false" />
+    <Property Name="FailReason" Type="nvarchar" MaxLength="200" />
+  </EntityType>
   <EntityType Name="Materials">
     <Key>
       <PropertyRef Name="MaterialID" />
@@ -238,6 +248,177 @@
     <Property Name="TransferDate" Type="datetime" Nullable="false" />
     <Property Name="ActNumber" Type="nvarchar" MaxLength="30" />
     <Property Name="WeightKg" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_ClientList" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_ClientList">
+    <Key>
+      <PropertyRef Name="ClientID" />
+      <PropertyRef Name="LastName" />
+      <PropertyRef Name="FirstName" />
+      <PropertyRef Name="FullName" />
+      <PropertyRef Name="Gender" />
+      <PropertyRef Name="RegistrationDate" />
+      <PropertyRef Name="OrderCount" />
+    </Key>
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Patronymic" Type="nvarchar" MaxLength="50" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="152" Nullable="false" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="BirthDate" Type="date" />
+    <Property Name="RegistrationDate" Type="date" Nullable="false" />
+    <Property Name="UserID" Type="int" />
+    <Property Name="OrderCount" Type="int" Nullable="false" />
+    <Property Name="LastOrderDate" Type="datetime" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_MaterialStock" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_MaterialStock">
+    <Key>
+      <PropertyRef Name="MaterialID" />
+      <PropertyRef Name="Name" />
+      <PropertyRef Name="Unit" />
+      <PropertyRef Name="Stock" />
+      <PropertyRef Name="MinStock" />
+      <PropertyRef Name="StockStatus" />
+    </Key>
+    <Property Name="MaterialID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Unit" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Stock" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+    <Property Name="MinStock" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+    <Property Name="StockStatus" Type="nvarchar" MaxLength="13" Nullable="false" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_OrderDetails" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_OrderDetails">
+    <Key>
+      <PropertyRef Name="OrderItemID" />
+      <PropertyRef Name="OrderID" />
+      <PropertyRef Name="Service" />
+      <PropertyRef Name="Category" />
+      <PropertyRef Name="Quantity" />
+      <PropertyRef Name="Unit" />
+      <PropertyRef Name="UnitPrice" />
+    </Key>
+    <Property Name="OrderItemID" Type="int" Nullable="false" />
+    <Property Name="OrderID" Type="int" Nullable="false" />
+    <Property Name="Service" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Quantity" Type="int" Nullable="false" />
+    <Property Name="Unit" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="UnitPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Parameters" Type="nvarchar" MaxLength="200" />
+    <Property Name="Total" Type="decimal" Precision="21" Scale="2" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_OrdersWithTotals" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_OrdersWithTotals">
+    <Key>
+      <PropertyRef Name="OrderID" />
+      <PropertyRef Name="OrderDate" />
+      <PropertyRef Name="Status" />
+      <PropertyRef Name="ClientID" />
+      <PropertyRef Name="Client" />
+      <PropertyRef Name="AcceptedBy" />
+      <PropertyRef Name="OrderTotal" />
+      <PropertyRef Name="Paid" />
+    </Key>
+    <Property Name="OrderID" Type="int" Nullable="false" />
+    <Property Name="OrderDate" Type="datetime" Nullable="false" />
+    <Property Name="DueDate" Type="datetime" />
+    <Property Name="Status" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="Client" Type="nvarchar" MaxLength="152" Nullable="false" />
+    <Property Name="ClientPhone" Type="nvarchar" MaxLength="20" />
+    <Property Name="AcceptedBy" Type="nvarchar" MaxLength="101" Nullable="false" />
+    <Property Name="AssignedTo" Type="nvarchar" MaxLength="101" />
+    <Property Name="Comment" Type="nvarchar" MaxLength="300" />
+    <Property Name="OrderTotal" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+    <Property Name="Paid" Type="decimal" Precision="38" Scale="2" Nullable="false" />
+    <Property Name="AmountDue" Type="decimal" Precision="38" Scale="2" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_PhotoSessionSchedule" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_PhotoSessionSchedule">
+    <Key>
+      <PropertyRef Name="SessionID" />
+      <PropertyRef Name="SessionDateTime" />
+      <PropertyRef Name="Address" />
+      <PropertyRef Name="Status" />
+      <PropertyRef Name="ClientID" />
+      <PropertyRef Name="Client" />
+      <PropertyRef Name="PhotographerID" />
+      <PropertyRef Name="Photographer" />
+    </Key>
+    <Property Name="SessionID" Type="int" Nullable="false" />
+    <Property Name="SessionDateTime" Type="datetime" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Notes" Type="nvarchar" MaxLength="200" />
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="Client" Type="nvarchar" MaxLength="152" Nullable="false" />
+    <Property Name="ClientPhone" Type="nvarchar" MaxLength="20" />
+    <Property Name="PhotographerID" Type="int" Nullable="false" />
+    <Property Name="Photographer" Type="nvarchar" MaxLength="152" Nullable="false" />
+    <Property Name="OrderID" Type="int" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_ProductStock" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_ProductStock">
+    <Key>
+      <PropertyRef Name="ProductID" />
+      <PropertyRef Name="Name" />
+      <PropertyRef Name="Price" />
+      <PropertyRef Name="Unit" />
+      <PropertyRef Name="Stock" />
+      <PropertyRef Name="MinStock" />
+      <PropertyRef Name="StockStatus" />
+    </Key>
+    <Property Name="ProductID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+    <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="Unit" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Stock" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="MinStock" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="StockStatus" Type="nvarchar" MaxLength="13" Nullable="false" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_ServiceRevenue" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_ServiceRevenue">
+    <Key>
+      <PropertyRef Name="Category" />
+      <PropertyRef Name="Service" />
+    </Key>
+    <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Service" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Revenue" Type="decimal" Precision="38" Scale="2" />
+  </EntityType>
+  <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "PhotoCenter.dbo.v_UtilizatsiyaLog" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+  <EntityType Name="v_UtilizatsiyaLog">
+    <Key>
+      <PropertyRef Name="DisposalID" />
+      <PropertyRef Name="TransferDate" />
+      <PropertyRef Name="WeightKg" />
+      <PropertyRef Name="Company" />
+      <PropertyRef Name="TransferredBy" />
+    </Key>
+    <Property Name="DisposalID" Type="int" Nullable="false" />
+    <Property Name="TransferDate" Type="datetime" Nullable="false" />
+    <Property Name="ActNumber" Type="nvarchar" MaxLength="30" />
+    <Property Name="WeightKg" Type="decimal" Precision="10" Scale="3" Nullable="false" />
+    <Property Name="Company" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ContractNumber" Type="nvarchar" MaxLength="100" />
+    <Property Name="CompanyPhone" Type="nvarchar" MaxLength="20" />
+    <Property Name="TransferredBy" Type="nvarchar" MaxLength="101" Nullable="false" />
     <Property Name="Notes" Type="nvarchar" MaxLength="200" />
   </EntityType>
   <Association Name="FK_Clients_Genders">
@@ -616,112 +797,12 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
-  <Function Name="sp_AddOrderItem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="OrderID" Type="int" Mode="In" />
-    <Parameter Name="ServiceID" Type="int" Mode="In" />
-    <Parameter Name="Quantity" Type="int" Mode="In" />
-    <Parameter Name="Parameters" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-    <Parameter Name="version" Type="int" Mode="In" />
-    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
-  </Function>
-  <Function Name="sp_Authenticate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="Login" Type="nvarchar" Mode="In" />
-    <Parameter Name="Password" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_ChangePassword" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="Login" Type="nvarchar" Mode="In" />
-    <Parameter Name="OldPassword" Type="nvarchar" Mode="In" />
-    <Parameter Name="NewPassword" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_ConfirmEmail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="Login" Type="nvarchar" Mode="In" />
-    <Parameter Name="Code" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-    <Parameter Name="version" Type="int" Mode="In" />
-    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
-  </Function>
-  <Function Name="sp_CreateOrder" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="ClientID" Type="int" Mode="In" />
-    <Parameter Name="AcceptedByID" Type="int" Mode="In" />
-    <Parameter Name="DueDate" Type="datetime" Mode="In" />
-    <Parameter Name="Comment" Type="nvarchar" Mode="In" />
-    <Parameter Name="OrderID" Type="int" Mode="InOut" />
-  </Function>
-  <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-  </Function>
-  <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-  </Function>
-  <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-  </Function>
-  <Function Name="sp_MakePayment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="OrderID" Type="int" Mode="In" />
-    <Parameter Name="SaleID" Type="int" Mode="In" />
-    <Parameter Name="Method" Type="nvarchar" Mode="In" />
-    <Parameter Name="Amount" Type="decimal" Mode="In" />
-    <Parameter Name="Kind" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_OrdersForPeriod" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="DateFrom" Type="date" Mode="In" />
-    <Parameter Name="DateTo" Type="date" Mode="In" />
-  </Function>
-  <Function Name="sp_RegisterClient" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="LastName" Type="nvarchar" Mode="In" />
-    <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
-    <Parameter Name="Patronymic" Type="nvarchar" Mode="In" />
-    <Parameter Name="Gender" Type="nvarchar" Mode="In" />
-    <Parameter Name="Phone" Type="nvarchar" Mode="In" />
-    <Parameter Name="Email" Type="nvarchar" Mode="In" />
-    <Parameter Name="Login" Type="nvarchar" Mode="In" />
-    <Parameter Name="Password" Type="nvarchar" Mode="In" />
-    <Parameter Name="ConfirmationCode" Type="nvarchar" Mode="InOut" />
-  </Function>
-  <Function Name="sp_RegisterSale" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="ClientID" Type="int" Mode="In" />
-    <Parameter Name="SoldByID" Type="int" Mode="In" />
-    <Parameter Name="SaleID" Type="int" Mode="InOut" />
-  </Function>
-  <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
-    <Parameter Name="owner_id" Type="int" Mode="In" />
-    <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
-  </Function>
-  <Function Name="sp_ResetPassword" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="Login" Type="nvarchar" Mode="In" />
-    <Parameter Name="TempPassword" Type="nvarchar" Mode="InOut" />
-  </Function>
-  <Function Name="sp_ServiceRevenueForPeriod" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="DateFrom" Type="date" Mode="In" />
-    <Parameter Name="DateTo" Type="date" Mode="In" />
-  </Function>
-  <Function Name="sp_SummaryForPeriod" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="DateFrom" Type="date" Mode="In" />
-    <Parameter Name="DateTo" Type="date" Mode="In" />
-  </Function>
-  <Function Name="sp_UpdateOrderStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-    <Parameter Name="OrderID" Type="int" Mode="In" />
-    <Parameter Name="StatusID" Type="int" Mode="In" />
-    <Parameter Name="DueDate" Type="datetime" Mode="In" />
-  </Function>
-  <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
   <EntityContainer Name="Хранилище PhotoCenterModelContainer">
     <EntitySet Name="Clients" EntityType="Self.Clients" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Dealers" EntityType="Self.Dealers" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Genders" EntityType="Self.Genders" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoginHistory" EntityType="Self.LoginHistory" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Materials" EntityType="Self.Materials" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="MaterialWriteOffs" EntityType="Self.MaterialWriteOffs" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="OrderItems" EntityType="Self.OrderItems" Schema="dbo" store:Type="Tables" />
@@ -739,6 +820,111 @@
     <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="UtilizatsiyaCompanies" EntityType="Self.UtilizatsiyaCompanies" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="WasteTransfers" EntityType="Self.WasteTransfers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="v_ClientList" EntityType="Self.v_ClientList" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_ClientList].[ClientID] AS [ClientID], 
+    [v_ClientList].[LastName] AS [LastName], 
+    [v_ClientList].[FirstName] AS [FirstName], 
+    [v_ClientList].[Patronymic] AS [Patronymic], 
+    [v_ClientList].[FullName] AS [FullName], 
+    [v_ClientList].[Gender] AS [Gender], 
+    [v_ClientList].[Phone] AS [Phone], 
+    [v_ClientList].[Email] AS [Email], 
+    [v_ClientList].[BirthDate] AS [BirthDate], 
+    [v_ClientList].[RegistrationDate] AS [RegistrationDate], 
+    [v_ClientList].[UserID] AS [UserID], 
+    [v_ClientList].[OrderCount] AS [OrderCount], 
+    [v_ClientList].[LastOrderDate] AS [LastOrderDate]
+    FROM [dbo].[v_ClientList] AS [v_ClientList]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_MaterialStock" EntityType="Self.v_MaterialStock" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_MaterialStock].[MaterialID] AS [MaterialID], 
+    [v_MaterialStock].[Name] AS [Name], 
+    [v_MaterialStock].[Unit] AS [Unit], 
+    [v_MaterialStock].[Stock] AS [Stock], 
+    [v_MaterialStock].[MinStock] AS [MinStock], 
+    [v_MaterialStock].[StockStatus] AS [StockStatus]
+    FROM [dbo].[v_MaterialStock] AS [v_MaterialStock]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_OrderDetails" EntityType="Self.v_OrderDetails" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_OrderDetails].[OrderItemID] AS [OrderItemID], 
+    [v_OrderDetails].[OrderID] AS [OrderID], 
+    [v_OrderDetails].[Service] AS [Service], 
+    [v_OrderDetails].[Category] AS [Category], 
+    [v_OrderDetails].[Quantity] AS [Quantity], 
+    [v_OrderDetails].[Unit] AS [Unit], 
+    [v_OrderDetails].[UnitPrice] AS [UnitPrice], 
+    [v_OrderDetails].[Parameters] AS [Parameters], 
+    [v_OrderDetails].[Total] AS [Total]
+    FROM [dbo].[v_OrderDetails] AS [v_OrderDetails]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_OrdersWithTotals" EntityType="Self.v_OrdersWithTotals" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_OrdersWithTotals].[OrderID] AS [OrderID], 
+    [v_OrdersWithTotals].[OrderDate] AS [OrderDate], 
+    [v_OrdersWithTotals].[DueDate] AS [DueDate], 
+    [v_OrdersWithTotals].[Status] AS [Status], 
+    [v_OrdersWithTotals].[ClientID] AS [ClientID], 
+    [v_OrdersWithTotals].[Client] AS [Client], 
+    [v_OrdersWithTotals].[ClientPhone] AS [ClientPhone], 
+    [v_OrdersWithTotals].[AcceptedBy] AS [AcceptedBy], 
+    [v_OrdersWithTotals].[AssignedTo] AS [AssignedTo], 
+    [v_OrdersWithTotals].[Comment] AS [Comment], 
+    [v_OrdersWithTotals].[OrderTotal] AS [OrderTotal], 
+    [v_OrdersWithTotals].[Paid] AS [Paid], 
+    [v_OrdersWithTotals].[AmountDue] AS [AmountDue]
+    FROM [dbo].[v_OrdersWithTotals] AS [v_OrdersWithTotals]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_PhotoSessionSchedule" EntityType="Self.v_PhotoSessionSchedule" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_PhotoSessionSchedule].[SessionID] AS [SessionID], 
+    [v_PhotoSessionSchedule].[SessionDateTime] AS [SessionDateTime], 
+    [v_PhotoSessionSchedule].[Address] AS [Address], 
+    [v_PhotoSessionSchedule].[Status] AS [Status], 
+    [v_PhotoSessionSchedule].[Notes] AS [Notes], 
+    [v_PhotoSessionSchedule].[ClientID] AS [ClientID], 
+    [v_PhotoSessionSchedule].[Client] AS [Client], 
+    [v_PhotoSessionSchedule].[ClientPhone] AS [ClientPhone], 
+    [v_PhotoSessionSchedule].[PhotographerID] AS [PhotographerID], 
+    [v_PhotoSessionSchedule].[Photographer] AS [Photographer], 
+    [v_PhotoSessionSchedule].[OrderID] AS [OrderID]
+    FROM [dbo].[v_PhotoSessionSchedule] AS [v_PhotoSessionSchedule]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_ProductStock" EntityType="Self.v_ProductStock" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_ProductStock].[ProductID] AS [ProductID], 
+    [v_ProductStock].[Name] AS [Name], 
+    [v_ProductStock].[Description] AS [Description], 
+    [v_ProductStock].[Price] AS [Price], 
+    [v_ProductStock].[Unit] AS [Unit], 
+    [v_ProductStock].[Stock] AS [Stock], 
+    [v_ProductStock].[MinStock] AS [MinStock], 
+    [v_ProductStock].[StockStatus] AS [StockStatus]
+    FROM [dbo].[v_ProductStock] AS [v_ProductStock]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_ServiceRevenue" EntityType="Self.v_ServiceRevenue" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_ServiceRevenue].[Category] AS [Category], 
+    [v_ServiceRevenue].[Service] AS [Service], 
+    [v_ServiceRevenue].[Quantity] AS [Quantity], 
+    [v_ServiceRevenue].[Revenue] AS [Revenue]
+    FROM [dbo].[v_ServiceRevenue] AS [v_ServiceRevenue]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="v_UtilizatsiyaLog" EntityType="Self.v_UtilizatsiyaLog" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [v_UtilizatsiyaLog].[DisposalID] AS [DisposalID], 
+    [v_UtilizatsiyaLog].[TransferDate] AS [TransferDate], 
+    [v_UtilizatsiyaLog].[ActNumber] AS [ActNumber], 
+    [v_UtilizatsiyaLog].[WeightKg] AS [WeightKg], 
+    [v_UtilizatsiyaLog].[Company] AS [Company], 
+    [v_UtilizatsiyaLog].[ContractNumber] AS [ContractNumber], 
+    [v_UtilizatsiyaLog].[CompanyPhone] AS [CompanyPhone], 
+    [v_UtilizatsiyaLog].[TransferredBy] AS [TransferredBy], 
+    [v_UtilizatsiyaLog].[Notes] AS [Notes]
+    FROM [dbo].[v_UtilizatsiyaLog] AS [v_UtilizatsiyaLog]</DefiningQuery>
+    </EntitySet>
     <AssociationSet Name="FK_Clients_Genders" Association="Self.FK_Clients_Genders">
       <End Role="Genders" EntitySet="Genders" />
       <End Role="Clients" EntitySet="Clients" />

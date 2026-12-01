@@ -4,23 +4,25 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="d41f7d7b0b5a4fce95ed917774366837" Name="Diagram1" ZoomLevel="40">
+      <Diagram DiagramId="0ce8f86189fd4cfd811539d909276a36" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="PhotoCenterModel.Clients" Width="1.5" PointX="3" PointY="12.375" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Dealers" Width="1.5" PointX="9" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Employees" Width="1.5" PointX="6" PointY="12.125" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Genders" Width="1.5" PointX="0.75" PointY="13.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.Materials" Width="1.5" PointX="11.25" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.MaterialWriteOffs" Width="1.5" PointX="13.5" PointY="8.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.OrderItems" Width="1.5" PointX="13.5" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.LoginHistory" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.Materials" Width="1.5" PointX="11.25" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.MaterialWriteOffs" Width="1.5" PointX="13.5" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.OrderItems" Width="1.5" PointX="13.5" PointY="8.875" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Orders" Width="1.5" PointX="8.25" PointY="12.25" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Payments" Width="1.5" PointX="16.5" PointY="12.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.PhotoSessions" Width="1.5" PointX="16.5" PointY="8.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.Products" Width="1.5" PointX="11.25" PointY="4.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.SaleItems" Width="1.5" PointX="13.5" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.PhotoSessions" Width="1.5" PointX="13.5" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.Products" Width="1.5" PointX="14.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.SaleItems" Width="1.5" PointX="16.5" PointY="9" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Sales" Width="1.5" PointX="11.25" PointY="13" IsExpanded="true" />
-        <EntityTypeShape EntityType="PhotoCenterModel.Services" Width="1.5" PointX="11.25" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.Services" Width="1.5" PointX="11.25" PointY="4.875" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Statuses" Width="1.5" PointX="6" PointY="9.375" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Supplies" Width="1.5" PointX="11.25" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PhotoCenterModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Units" Width="1.5" PointX="9" PointY="5.375" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.Users" Width="1.5" PointX="0.75" PointY="8.5" IsExpanded="true" />
         <EntityTypeShape EntityType="PhotoCenterModel.UtilizatsiyaCompanies" Width="1.5" PointX="9" PointY="17.25" IsExpanded="true" />
@@ -56,6 +58,14 @@
         <AssociationConnector Association="PhotoCenterModel.FK_SaleItems_Sales" ManuallyRouted="false" />
         <AssociationConnector Association="PhotoCenterModel.FK_Services_Units" ManuallyRouted="false" />
         <AssociationConnector Association="PhotoCenterModel.FK_WasteTransfers_Companies" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_ClientList" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_MaterialStock" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_OrderDetails" Width="1.5" PointX="4.75" PointY="3.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_OrdersWithTotals" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_PhotoSessionSchedule" Width="1.5" PointX="11.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_ProductStock" Width="1.5" PointX="8.75" PointY="8.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_ServiceRevenue" Width="1.5" PointX="5.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PhotoCenterModel.v_UtilizatsiyaLog" Width="1.5" PointX="13.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

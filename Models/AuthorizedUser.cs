@@ -2,7 +2,7 @@
 {
     public class AuthorizedUser
     {
-        public int UserId { get; set; }
+        public int UserID { get; set; }
         public string Login { get; set; }
         public string Role { get; set; }
     }

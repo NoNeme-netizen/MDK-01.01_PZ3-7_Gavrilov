@@ -70,100 +70,85 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Models\Clients.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Dealers.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Employees.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Genders.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\LoginHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Materials.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\MaterialWriteOffs.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\OrderItems.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Orders.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Payments.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\PhotoCenterModel.Context.cs">
+    <Compile Include="Models\Model1.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>PhotoCenterModel.Context.tt</DependentUpon>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\PhotoCenterModel.cs">
+    <Compile Include="Models\Model1.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PhotoCenterModel.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>PhotoCenterModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\OrderItems.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Orders.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Payments.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PhotoSessions.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Products.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\SaleItems.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Sales.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Services.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_Authenticate_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_helpdiagramdefinition_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_helpdiagrams_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_OrdersForPeriod_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_ServiceRevenueForPeriod_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\sp_SummaryForPeriod_Result.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Statuses.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Supplies.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Units.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Users.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\UtilizatsiyaCompanies.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\WasteTransfers.cs">
-      <DependentUpon>PhotoCenterModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\CaptchaGenerator.cs" />
@@ -231,18 +216,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Models\PhotoCenterModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>PhotoCenterModel.Context.cs</LastGenOutput>
-      <DependentUpon>PhotoCenterModel.edmx</DependentUpon>
-    </Content>
-    <Content Include="Models\PhotoCenterModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>PhotoCenterModel.edmx</DependentUpon>
-      <LastGenOutput>PhotoCenterModel.cs</LastGenOutput>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\logo.png" />
   </ItemGroup>
   <ItemGroup>
@@ -250,6 +223,18 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>PhotoCenterModel.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>PhotoCenterModel.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

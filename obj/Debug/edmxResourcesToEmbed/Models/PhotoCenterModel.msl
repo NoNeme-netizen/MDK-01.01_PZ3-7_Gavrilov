@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-  <EntityContainerMapping StorageEntityContainer="Хранилище PhotoCenterModelContainer" CdmEntityContainer="PhotoCenterEntities">
+  <EntityContainerMapping StorageEntityContainer="Хранилище PhotoCenterModelContainer" CdmEntityContainer="PhotoCenterEntities1">
     <EntitySetMapping Name="Clients">
       <EntityTypeMapping TypeName="PhotoCenterModel.Clients">
         <MappingFragment StoreEntitySet="Clients">
@@ -50,6 +50,17 @@
         <MappingFragment StoreEntitySet="Genders">
           <ScalarProperty Name="GenderID" ColumnName="GenderID" />
           <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoginHistory">
+      <EntityTypeMapping TypeName="PhotoCenterModel.LoginHistory">
+        <MappingFragment StoreEntitySet="LoginHistory">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+          <ScalarProperty Name="AttemptTime" ColumnName="AttemptTime" />
+          <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+          <ScalarProperty Name="FailReason" ColumnName="FailReason" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -262,88 +273,126 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <FunctionImportMapping FunctionImportName="sp_AddOrderItem" FunctionName="Хранилище PhotoCenterModel.sp_AddOrderItem" />
-    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="Хранилище PhotoCenterModel.sp_alterdiagram" />
-    <FunctionImportMapping FunctionImportName="sp_Authenticate" FunctionName="Хранилище PhotoCenterModel.sp_Authenticate">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_Authenticate_Result">
+    <EntitySetMapping Name="v_ClientList">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_ClientList">
+        <MappingFragment StoreEntitySet="v_ClientList">
+          <ScalarProperty Name="LastOrderDate" ColumnName="LastOrderDate" />
+          <ScalarProperty Name="OrderCount" ColumnName="OrderCount" />
           <ScalarProperty Name="UserID" ColumnName="UserID" />
-          <ScalarProperty Name="Login" ColumnName="Login" />
-          <ScalarProperty Name="Role" ColumnName="Role" />
-          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
-          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+          <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
           <ScalarProperty Name="Email" ColumnName="Email" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_ChangePassword" FunctionName="Хранилище PhotoCenterModel.sp_ChangePassword" />
-    <FunctionImportMapping FunctionImportName="sp_ConfirmEmail" FunctionName="Хранилище PhotoCenterModel.sp_ConfirmEmail" />
-    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="Хранилище PhotoCenterModel.sp_creatediagram" />
-    <FunctionImportMapping FunctionImportName="sp_CreateOrder" FunctionName="Хранилище PhotoCenterModel.sp_CreateOrder" />
-    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="Хранилище PhotoCenterModel.sp_dropdiagram" />
-    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="Хранилище PhotoCenterModel.sp_helpdiagramdefinition">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_helpdiagramdefinition_Result">
-          <ScalarProperty Name="version" ColumnName="version" />
-          <ScalarProperty Name="definition" ColumnName="definition" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="Хранилище PhotoCenterModel.sp_helpdiagrams">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_helpdiagrams_Result">
-          <ScalarProperty Name="Database" ColumnName="Database" />
-          <ScalarProperty Name="Name" ColumnName="Name" />
-          <ScalarProperty Name="ID" ColumnName="ID" />
-          <ScalarProperty Name="Owner" ColumnName="Owner" />
-          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_MakePayment" FunctionName="Хранилище PhotoCenterModel.sp_MakePayment" />
-    <FunctionImportMapping FunctionImportName="sp_OrdersForPeriod" FunctionName="Хранилище PhotoCenterModel.sp_OrdersForPeriod">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_OrdersForPeriod_Result">
-          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
-          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
-          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
           <ScalarProperty Name="ClientID" ColumnName="ClientID" />
-          <ScalarProperty Name="Client" ColumnName="Client" />
-          <ScalarProperty Name="ClientPhone" ColumnName="ClientPhone" />
-          <ScalarProperty Name="AcceptedBy" ColumnName="AcceptedBy" />
-          <ScalarProperty Name="AssignedTo" ColumnName="AssignedTo" />
-          <ScalarProperty Name="Comment" ColumnName="Comment" />
-          <ScalarProperty Name="OrderTotal" ColumnName="OrderTotal" />
-          <ScalarProperty Name="Paid" ColumnName="Paid" />
-          <ScalarProperty Name="AmountDue" ColumnName="AmountDue" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_RegisterClient" FunctionName="Хранилище PhotoCenterModel.sp_RegisterClient" />
-    <FunctionImportMapping FunctionImportName="sp_RegisterSale" FunctionName="Хранилище PhotoCenterModel.sp_RegisterSale" />
-    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="Хранилище PhotoCenterModel.sp_renamediagram" />
-    <FunctionImportMapping FunctionImportName="sp_ResetPassword" FunctionName="Хранилище PhotoCenterModel.sp_ResetPassword" />
-    <FunctionImportMapping FunctionImportName="sp_ServiceRevenueForPeriod" FunctionName="Хранилище PhotoCenterModel.sp_ServiceRevenueForPeriod">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_ServiceRevenueForPeriod_Result">
-          <ScalarProperty Name="ServiceCategory" ColumnName="ServiceCategory" />
-          <ScalarProperty Name="Service" ColumnName="Service" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_MaterialStock">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_MaterialStock">
+        <MappingFragment StoreEntitySet="v_MaterialStock">
+          <ScalarProperty Name="StockStatus" ColumnName="StockStatus" />
+          <ScalarProperty Name="MinStock" ColumnName="MinStock" />
+          <ScalarProperty Name="Stock" ColumnName="Stock" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MaterialID" ColumnName="MaterialID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_OrderDetails">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_OrderDetails">
+        <MappingFragment StoreEntitySet="v_OrderDetails">
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="Parameters" ColumnName="Parameters" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
           <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="OrderItemID" ColumnName="OrderItemID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_OrdersWithTotals">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_OrdersWithTotals">
+        <MappingFragment StoreEntitySet="v_OrdersWithTotals">
+          <ScalarProperty Name="AmountDue" ColumnName="AmountDue" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="OrderTotal" ColumnName="OrderTotal" />
+          <ScalarProperty Name="Comment" ColumnName="Comment" />
+          <ScalarProperty Name="AssignedTo" ColumnName="AssignedTo" />
+          <ScalarProperty Name="AcceptedBy" ColumnName="AcceptedBy" />
+          <ScalarProperty Name="ClientPhone" ColumnName="ClientPhone" />
+          <ScalarProperty Name="Client" ColumnName="Client" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_PhotoSessionSchedule">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_PhotoSessionSchedule">
+        <MappingFragment StoreEntitySet="v_PhotoSessionSchedule">
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="Photographer" ColumnName="Photographer" />
+          <ScalarProperty Name="PhotographerID" ColumnName="PhotographerID" />
+          <ScalarProperty Name="ClientPhone" ColumnName="ClientPhone" />
+          <ScalarProperty Name="Client" ColumnName="Client" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="SessionDateTime" ColumnName="SessionDateTime" />
+          <ScalarProperty Name="SessionID" ColumnName="SessionID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_ProductStock">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_ProductStock">
+        <MappingFragment StoreEntitySet="v_ProductStock">
+          <ScalarProperty Name="StockStatus" ColumnName="StockStatus" />
+          <ScalarProperty Name="MinStock" ColumnName="MinStock" />
+          <ScalarProperty Name="Stock" ColumnName="Stock" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_ServiceRevenue">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_ServiceRevenue">
+        <MappingFragment StoreEntitySet="v_ServiceRevenue">
           <ScalarProperty Name="Revenue" ColumnName="Revenue" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_SummaryForPeriod" FunctionName="Хранилище PhotoCenterModel.sp_SummaryForPeriod">
-      <ResultMapping>
-        <ComplexTypeMapping TypeName="PhotoCenterModel.sp_SummaryForPeriod_Result">
-          <ScalarProperty Name="ServiceRevenue" ColumnName="ServiceRevenue" />
-          <ScalarProperty Name="ProductRevenue" ColumnName="ProductRevenue" />
-          <ScalarProperty Name="MaterialPurchases" ColumnName="MaterialPurchases" />
-        </ComplexTypeMapping>
-      </ResultMapping>
-    </FunctionImportMapping>
-    <FunctionImportMapping FunctionImportName="sp_UpdateOrderStatus" FunctionName="Хранилище PhotoCenterModel.sp_UpdateOrderStatus" />
-    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="Хранилище PhotoCenterModel.sp_upgraddiagrams" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_UtilizatsiyaLog">
+      <EntityTypeMapping TypeName="PhotoCenterModel.v_UtilizatsiyaLog">
+        <MappingFragment StoreEntitySet="v_UtilizatsiyaLog">
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="TransferredBy" ColumnName="TransferredBy" />
+          <ScalarProperty Name="CompanyPhone" ColumnName="CompanyPhone" />
+          <ScalarProperty Name="ContractNumber" ColumnName="ContractNumber" />
+          <ScalarProperty Name="Company" ColumnName="Company" />
+          <ScalarProperty Name="WeightKg" ColumnName="WeightKg" />
+          <ScalarProperty Name="ActNumber" ColumnName="ActNumber" />
+          <ScalarProperty Name="TransferDate" ColumnName="TransferDate" />
+          <ScalarProperty Name="DisposalID" ColumnName="DisposalID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
   </EntityContainerMapping>
 </Mapping>
